@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garraway F - Social Issue Ideas Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #7FB3D5; /* Soft Blue */
+            --secondary-color: #7DCEA0; /* Soft Green */
+            --accent-color: #F7DC6F; /* Soft Yellow */
+            --text-color: #555;
+            --bg-color: #FDFEFE;
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #E8F8F5 0%, #FEF9E7 100%);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #7F8C8D;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2C3E50;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .intro-text {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        /* Chart Section */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .total-ideas {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #E67E22;
+        }
+
+        /* Cards Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-top: 5px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: #34495E;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Specific Card Borders */
+        .card.edu { border-color: #A9CCE3; }
+        .card.eco { border-color: #A3E4D7; }
+        .card.cul { border-color: #F5B7B1; }
+        .card.pop { border-color: #F9E79F; }
+        .card.dep { border-color: #D7BDE2; }
+        .card.mob { border-color: #AED6F1; }
+        .card.age { border-color: #EDBB99; }
+        .card.sec { border-color: #CCD1D1; }
+
+        /* Keywords List */
+        .keyword-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .keyword-tag {
+            background-color: #F4F6F6;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Overlap Section */
+        .overlap-box {
+            background: linear-gradient(to right, #FDF2E9, #F4F6F6);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .overlap-keywords span {
+            display: inline-block;
+            background: #fff;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #E67E22;
+        }
+
+        /* Typology Bars */
+        .typology-bar {
+            background-color: #ECF0F1;
+            border-radius: 10px;
+            height: 20px;
+            width: 100%;
+            margin-top: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .typology-fill {
+            height: 100%;
+            border-radius: 10px;
+            text-align: right;
+            padding-right: 10px;
+            font-size: 0.75rem;
+            color: white;
+            line-height: 20px;
+        }
+        .type-label {
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        /* Insight Section */
+        .insight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 768px) {
+            .insight-grid { grid-template-columns: 1fr; }
+        }
+
+        .insight-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .insight-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Overall Conclusion */
+        .conclusion-box {
+            background-color: #EAF2F8;
+            border-left: 5px solid #5499C7;
+            padding: 30px;
+            border-radius: 0 15px 15px 0;
+            font-size: 1.05rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 60px;
+            border-top: 1px solid #eee;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Garraway F アイデアレポート</h1>
+    <div class="subtitle">未来を創る5,624件の「声」の分析結果</div>
+</header>
+
+<div class="container">
+
+    <section id="overview">
+        <h2>アイデアの集まり</h2>
+        <p class="intro-text">
+            Garraway Fを訪れた皆様から寄せられた、社会課題を解決するためのビジネスアイデア。<br>
+            その関心は「教育」や「経済」など多岐にわたりますが、どれも未来への希望に満ちています。
+        </p>
+        
+        <div class="total-ideas">総アイデア数：5,624件</div>
+        
+        <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </section>
+
+    <section id="keywords">
+        <h2>カテゴリごとのキーワード</h2>
+        <p class="intro-text">
+            それぞれのテーマで、どのような言葉が多く語られたのでしょうか。<br>
+            頻出するキーワードから、人々の関心の中心が見えてきます。
+        </p>
+
+        <div class="grid-container">
+            <div class="card edu">
+                <h3>📚 ③教育改革 (1,239件)</h3>
+                <span class="type-label">主なアプローチ：サービス提供型 (38%)</span>
+                <div class="typology-bar"><div class="typology-fill" style="width: 38%; background: #A9CCE3;">Service</div></div>
+                <ul class="keyword-list">
+                    <li class="keyword-tag">教育</li>
+                    <li class="keyword-tag">学校</li>
+                    <li class="keyword-tag">授業</li>
+                    <li class="keyword-tag">勉強</li>
+                    <li class="keyword-tag">実社会スキル</li>
+                </ul>
+                <p style="font-size:0.9rem; margin-top:15px; color:#666;">
+                    「学校では学べないこと」を学びたいという意欲が顕著。
+                </p>
+            </div>
+
+            <div class="card eco">
+                <h3>📈 ⑥経済成長 (779件)</h3>
+                <span class="type-label">主なアプローチ：サービス & プラットフォーム</span>
+                <div class="typology-bar"><div class="typology-fill" style="width: 41%; background: #A3E4D7;">Mixed</div></div>
+                <ul class="keyword-list">
+                    <li class="keyword-tag">企業</li>
+                    <li class="keyword-tag">インバウンド</li>
+                    <li class="keyword-tag">投資</li>
+                    <li class="keyword-tag">ビジネス</li>
+                    <li class="keyword-tag">起業</li>
+                </ul>
+                <p style="font-size:0.9rem; margin-top:15px; color:#666;">
+                    海外需要の取り込みと、起業支援への関心が高い。
+                </p>
+            </div>
+
+            <div class="card cul">
+                <h3>👘 ⑦文化・伝統 (763件)</h3>
+                <span class="type-label">主なアプローチ：サービス提供型 (26%)</span>
+                <div class="typology-bar"><div class="typology-fill" style="width: 26%; background: #F5B7B1;">Service</div></div>
+                <ul class="keyword-list">
+                    <li class="keyword-tag">文化</li>
+                    <li class="keyword-tag">伝統</li>
+                    <li class="keyword-tag">体験</li>
+                    <li class="keyword-tag">発信</li>
+                    <li class="keyword-tag">海外</li>
+                </ul>
+                <p style="font-size:0.9rem; margin-top:15px; color:#666;">
+                    「知ってもらう」「体験してもらう」ことを重視。
+                </p>
+            </div>
+
+            <div class="card pop">
+                <h3>👶 ①人口減少 (677件)</h3>
+                <span class="type-label">主なアプローチ：プラットフォーム型 (21%)</span>
+                <div class="typology-bar"><div class="typology-fill" style="width: 21%; background: #F9E79F;">Platform</div></div>
+                <ul class="keyword-list">
+                    <li class="keyword-tag">子育て</li>
+                    <li class="keyword-tag">子供</li>
+                    <li class="keyword-tag">支援</li>
+                    <li class="keyword-tag">結婚</li>
+                    <li class="keyword-tag">出会い</li>
+                </ul>
+                <p style="font-size:0.9rem; margin-top:15px; color:#666;">
+                    マッチングアプリや育児負担軽減ツールへの期待。
+                </p>
+            </div>
+
+            <div class="card dep">
+                <h3>🏡 ④過疎化 (668件)</h3>
+                <span class="type-label">主なアプローチ：政策・その他 (67%)</span>
+                <div class="typology-bar"><div class="typology-fill" style="width: 67%; background: #D7BDE2;">Policy/Other</div></div>
+                <ul class="keyword-list">
+                    <li class="keyword-tag">地域</li>
+                    <li class="keyword-tag">地方</li>
+                    <li class="keyword-tag">移住</li>
+                    <li class="keyword-tag">補助金</li>
+                    <li class="keyword-tag">魅力</li>
+                </ul>
+                <p style="font-size:0.9rem; margin-top:15px; color:#666;">
+                    行政による支援やインセンティブを求める声が多数。
+                </p>
+            </div>
+
+            <div class="card mob">
+                <h3>🚌 ⑧移動の問題 (613件)</h3>
+                <span class="type-label">主なアプローチ：製品開発など分散</span>
+                <div class="typology-bar"><div class="typology-fill" style="width: 27%; background: #AED6F1;">Product/Svc</div></div>
+                <ul class="keyword-list">
+                    <li class="keyword-tag">移動</li>
+                    <li class="keyword-tag">バス</li>
+                    <li class="keyword-tag">タクシー</li>
+                    <li class="keyword-tag">自動運転</li>
+                    <li class="keyword-tag">交通</li>
+                </ul>
+                <p style="font-size:0.9rem; margin-top:15px; color:#666;">
+                    免許返納後の足、ドライバー不足解消への切実な願い。
+                </p>
+            </div>
+
+            <div class="card age">
+                <h3>👴 ②高齢化社会 (612件)</h3>
+                <span class="type-label">主なアプローチ：サービス提供型 (23%)</span>
+                <div class="typology-bar"><div class="typology-fill" style="width: 23%; background: #EDBB99;">Service</div></div>
+                <ul class="keyword-list">
+                    <li class="keyword-tag">高齢者</li>
+                    <li class="keyword-tag">介護</li>
+                    <li class="keyword-tag">老人</li>
+                    <li class="keyword-tag">健康</li>
+                    <li class="keyword-tag">見守り</li>
+                </ul>
+                <p style="font-size:0.9rem; margin-top:15px; color:#666;">
+                    孤独の解消や、健康寿命を延ばすコミュニティ作り。
+                </p>
+            </div>
+            
+            <div class="card sec">
+                <h3>🛡️ ⑤安全保障 (274件)</h3>
+                <span class="type-label">主なアプローチ：プラットフォーム型 (24%)</span>
+                <div class="typology-bar"><div class="typology-fill" style="width: 24%; background: #CCD1D1;">Platform</div></div>
+                <ul class="keyword-list">
+                    <li class="keyword-tag">ドローン</li>
+                    <li class="keyword-tag">安全</li>
+                    <li class="keyword-tag">災害</li>
+                    <li class="keyword-tag">防災</li>
+                    <li class="keyword-tag">情報</li>
+                </ul>
+                <p style="font-size:0.9rem; margin-top:15px; color:#666;">
+                    災害時の情報連携や、テクノロジーによる監視・防衛。
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="overlap">
+        <h2>つながるアイデア</h2>
+        <p class="intro-text">
+            異なる課題であっても、解決のアプローチには多くの共通点がありました。<br>
+            私たち全員が共有している「解決の鍵」です。
+        </p>
+
+        <div class="overlap-box">
+            <h3>🔑 4つ以上のカテゴリで共通したキーワード</h3>
+            <div class="overlap-keywords">
+                <span>📱 アプリ・プラットフォーム</span>
+                <span>🌏 海外・インバウンド</span>
+                <span>🏞️ 地域・地方</span>
+            </div>
+            <p style="margin-top:20px; color: #555;">
+                「テクノロジーで人と人をつなぐ」「縮小する国内の代わりに海外へ目を向ける」「課題の現場は地方にある」<br>
+                これらが、多くの参加者に共通する認識でした。
+            </p>
+        </div>
+    </section>
+
+    <section id="perception">
+        <h2>テクノロジーと課題へのまなざし</h2>
+        <p class="intro-text">
+            参加者はテクノロジーをどう捉え、社会課題の何に心を痛めているのでしょうか。
+        </p>
+
+        <div class="insight-grid">
+            <div class="insight-card">
+                <span class="insight-icon">🤖</span>
+                <h3 style="color:#2980B9;">テクノロジーへの期待</h3>
+                <ul style="padding-left:20px; line-height:2;">
+                    <li><strong>AI・ロボット：</strong> 人手不足を補う「代行者」。介護、農業、監視の現場での活躍を期待。</li>
+                    <li><strong>VR・オンライン：</strong> 距離を超える「体験装置」。教育格差の是正や、身体が不自由な方の観光体験へ。</li>
+                    <li><strong>アプリ：</strong> 課題解決の第一歩。複雑な問題を「マッチング」で解決しようとする傾向。</li>
+                </ul>
+            </div>
+            
+            <div class="insight-card">
+                <span class="insight-icon">❤️</span>
+                <h3 style="color:#C0392B;">社会課題への認識</h3>
+                <ul style="padding-left:20px; line-height:2;">
+                    <li><strong>孤独との戦い：</strong> 高齢化や人口減少において、物理的な問題以上に「孤独」や「つながりの欠如」を深刻視。</li>
+                    <li><strong>教育への渇望：</strong> 最多得票の教育カテゴリ。既存の学校教育への不満と、実社会で生きる力へのニーズが強い。</li>
+                    <li><strong>「地方」への当事者意識：</strong> 多くの課題を、都市部ではなく地方の課題として捉えている。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusion">
+        <h2>全体からの考察</h2>
+        <div class="conclusion-box">
+            <p>
+                今回の5,624件のアイデア分析を通じて見えてきたのは、<strong>「つながりへの渇望」と「テクノロジーによるエンパワーメント」</strong>です。
+            </p>
+            <p>
+                多くのアイデアが、AIやアプリといったテクノロジーを使いながらも、最終的に目指しているのは<strong>「人と人が出会うこと」「孤独を解消すること」「誰かの役に立つこと」</strong>でした。
+                特に教育分野への圧倒的な関心は、未来を担う次世代への投資意欲の表れであり、非常にポジティブなエネルギーを感じさせます。
+            </p>
+            <p style="margin-top:15px; font-weight:bold; color:#2C3E50;">
+                Garraway Fに集まる人々は、社会課題を「悲観すべき未来」としてではなく、「新しいサービスやつながりを生み出すチャンス」として捉えています。
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    &copy; 2024 Garraway F Social Issue Analysis Project. Created with Data Visualization.
+</footer>
+
+<script>
+    // Data for the Chart
+    const ctx = document.getElementById('categoryChart').getContext('2d');
+    
+    // Ordered by count descending
+    const categoryLabels = ['③教育改革', '⑥経済成長', '⑦日本文化・伝統', '①人口減少', '④過疎化', '⑧移動の問題', '②高齢化社会', '⑤安全保障'];
+    const categoryData = [1239, 779, 763, 677, 668, 613, 612, 274];
+    
+    // Pastel colors matching the CSS cards
+    const categoryColors = [
+        '#A9CCE3', // Edu (Blue)
+        '#A3E4D7', // Eco (Green)
+        '#F5B7B1', // Cul (Pink)
+        '#F9E79F', // Pop (Yellow)
+        '#D7BDE2', // Dep (Purple)
+        '#AED6F1', // Mob (Light Blue)
+        '#EDBB99', // Age (Orange)
+        '#CCD1D1'  // Sec (Grey)
+    ];
+
+    const myChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: categoryLabels,
+            datasets: [{
+                data: categoryData,
+                backgroundColor: categoryColors,
+                borderWidth: 2,
+                borderColor: '#ffffff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: {
+                            family: "'M PLUS Rounded 1c', sans-serif",
+                            size: 12
+                        },
+                        padding: 20
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            let value = context.raw;
+                            let total = context.chart._metasets[context.datasetIndex].total;
+                            let percentage = Math.round((value / total) * 100) + '%';
+                            return label + value + '件 (' + percentage + ')';
+                        }
+                    }
+                }
+            },
+            layout: {
+                padding: 20
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
